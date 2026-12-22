@@ -1,0 +1,16 @@
+[package]
+name = "keqsound"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+evdev = "0.13.2"
+fastrand = "2.5.0"
+rodio = { version = "0.23.0", default-features = false, features = ["playback", "vorbis"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+strip = true
+panic = "abort"
+codegen-units = 1
